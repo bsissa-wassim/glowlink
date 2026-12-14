@@ -38,15 +38,33 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
 
 <header class="relative z-30 min-h-[var(--header-height)] bg-midnight text-white">
   <div
-    class="flex min-h-[var(--header-height)] w-full min-w-0 flex-col justify-center gap-2 px-4 py-2 md:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-center lg:gap-0"
+    class="flex min-h-[var(--header-height)] w-full min-w-0 flex-wrap items-center justify-between gap-x-3 px-4 py-3 md:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-0 lg:py-2"
   >
-    <span class="flex items-center justify-start gap-2 text-lg font-semibold tracking-tight text-white lg:justify-self-start">
+    <a href={localizedHref("/", lang)} class="flex min-h-11 items-center justify-start gap-2 text-lg font-semibold tracking-tight text-white lg:justify-self-start">
       <span aria-hidden="true" class="size-6 rounded-full border border-sky"></span>
       Glowlink
-    </span>
+    </a>
 
-    <nav aria-label={lang === "en" ? "Main navigation" : "Navigation principale"} class="mx-auto w-full max-w-sm font-normal md:max-w-none lg:w-auto">
-      <ul class="flex flex-wrap items-center justify-center lg:flex-nowrap lg:gap-1">
+    <button
+      type="button"
+      data-mobile-nav-toggle
+      aria-controls="primary-navigation"
+      aria-expanded="false"
+      aria-label={lang === "en" ? "Open navigation menu" : "Ouvrir le menu de navigation"}
+      data-open-label={lang === "en" ? "Open navigation menu" : "Ouvrir le menu de navigation"}
+      data-close-label={lang === "en" ? "Close navigation menu" : "Fermer le menu de navigation"}
+      class="flex size-11 items-center justify-center rounded-lg border border-white/20 text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky lg:hidden"
+    >
+      <svg data-menu-icon aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="size-6">
+        <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+      </svg>
+      <svg data-close-icon aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="hidden size-6">
+        <path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" />
+      </svg>
+    </button>
+
+    <nav id="primary-navigation" data-mobile-nav aria-label={lang === "en" ? "Main navigation" : "Navigation principale"} class="mobile-nav w-full font-normal lg:mx-auto lg:w-auto">
+      <ul class="flex flex-col items-stretch lg:flex-row lg:items-center lg:justify-center lg:gap-1">
         {
           links.map(({ label, href, preview }) => {
             const isCurrentPage = currentPath === href;
@@ -54,15 +72,15 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
 
             return (
               <li class:list={[
-                "relative flex items-center justify-center border-b-2",
+                "relative flex w-full items-center justify-between border-b border-white/10 lg:w-auto lg:justify-center lg:border-b-2",
                 isActive ? "border-sky" : "border-transparent",
               ]}>
                 <a
                   href={currentPath === "/" && href.startsWith("/#") ? href.slice(1) : localizedHref(href, lang)}
                   aria-current={isCurrentPage ? "page" : undefined}
                   class:list={[
-                    "flex min-h-11 items-center justify-center py-1.5 text-lg font-normal focus-visible:outline-sky motion-safe:transition-colors sm:text-xl",
-                    preview.length > 0 ? "pl-2 pr-1" : "px-3",
+                    "flex min-h-12 flex-1 items-center justify-start py-1.5 text-lg font-normal focus-visible:outline-sky motion-safe:transition-colors sm:text-xl lg:flex-none lg:justify-center lg:min-h-11",
+                    preview.length > 0 ? "pl-2 pr-1 lg:flex-none" : "px-3",
                     isActive
                       ? "text-sky"
                       : "text-white/85 hover:text-sky",
@@ -71,10 +89,10 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
                   {translate(label)}
                 </a>
                 {preview.length > 0 && (
-                  <details data-nav-submenu class="group">
+                  <details data-nav-submenu class="relative group shrink-0">
                     <summary
                       aria-label={lang === "en" ? `Show ${translate(label)} submenu` : `Afficher le sous-menu ${label}`}
-                      class="flex min-h-11 w-8 cursor-pointer list-none items-center justify-center text-sky focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky [&::-webkit-details-marker]:hidden"
+                      class="flex min-h-11 w-11 cursor-pointer list-none items-center justify-center text-sky focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky [&::-webkit-details-marker]:hidden lg:w-8"
                     >
                       <svg
                         aria-hidden="true"
@@ -88,8 +106,8 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
                       </svg>
                     </summary>
                     <div class:list={[
-                      "absolute top-full z-10 mt-1 w-52 max-w-[calc(100vw-2rem)] rounded-xl border border-sage/40 bg-white p-3 shadow-lg shadow-midnight/15",
-                      href === "/a-propos" ? "right-0 md:left-0 md:right-auto" : "left-0",
+                      "absolute right-0 top-full z-10 mt-1 w-[min(20rem,calc(100vw-2rem))] rounded-xl border border-sage/40 bg-white p-3 shadow-lg shadow-midnight/15 lg:w-52 lg:max-w-[calc(100vw-2rem)]",
+                      href === "/a-propos" ? "lg:left-0 lg:right-auto" : "lg:left-0",
                     ]}>
                       <ul aria-label={lang === "en" ? `${translate(label)} submenu` : `Sous-menu ${label}`}>
                         {preview.map(({ label: itemLabel, href: itemHref }) => (
@@ -111,7 +129,41 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
   </div>
 </header>
 
+<style>
+  .mobile-nav { display: none; }
+  .mobile-nav[data-open="true"] { display: block; }
+  [data-mobile-nav-toggle] [data-close-icon] { display: none; }
+  [data-mobile-nav-toggle][aria-expanded="true"] [data-menu-icon] { display: none; }
+  [data-mobile-nav-toggle][aria-expanded="true"] [data-close-icon] { display: block; }
+
+  @media (min-width: 64rem) {
+    .mobile-nav { display: block; }
+  }
+</style>
+
 <script>
+  const navToggle = document.querySelector<HTMLButtonElement>("[data-mobile-nav-toggle]");
+  const mobileNav = document.querySelector<HTMLElement>("[data-mobile-nav]");
+
+  const setMobileNavOpen = (open: boolean) => {
+    if (!navToggle || !mobileNav) return;
+    mobileNav.dataset.open = String(open);
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.setAttribute("aria-label", open ? navToggle.dataset.closeLabel ?? "Close navigation menu" : navToggle.dataset.openLabel ?? "Open navigation menu");
+  };
+
+  navToggle?.addEventListener("click", () => {
+    setMobileNavOpen(navToggle.getAttribute("aria-expanded") !== "true");
+  });
+
+  mobileNav?.addEventListener("click", (event) => {
+    if (event.target instanceof Element && event.target.closest("a")) setMobileNavOpen(false);
+  });
+
+  document.addEventListener("click", (event) => {
+    if (event.target instanceof Element && !event.target.closest("header")) setMobileNavOpen(false);
+  });
+
   const submenus = [...document.querySelectorAll<HTMLDetailsElement>("[data-nav-submenu]")];
 
   submenus.forEach((submenu) => {
@@ -138,6 +190,10 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
 
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
+    if (navToggle?.getAttribute("aria-expanded") === "true") {
+      setMobileNavOpen(false);
+      navToggle.focus();
+    }
     const submenu = submenus.find((item) => item.open);
     if (submenu) {
       submenu.open = false;

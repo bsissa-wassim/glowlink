@@ -57,7 +57,9 @@ const articlePhotos = [
             <p class="journal-teaser">{paragraphs[0]}</p>
             <button type="button" class="journal-toggle" data-journal-open={`journal-dialog-${index + 1}`} aria-haspopup="dialog" aria-controls={`journal-dialog-${index + 1}`}>
               <span>{t("Lire la suite", "Read more")}</span>
-              <span class="journal-arrow" aria-hidden="true">↗</span>
+              <svg class="journal-arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18">
+                <path d="M5 15 15 5M5 5h10v10" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
             </button>
           </div>
           <dialog id={`journal-dialog-${index + 1}`} class="journal-dialog" aria-labelledby={`journal-dialog-title-${index + 1}`}>
