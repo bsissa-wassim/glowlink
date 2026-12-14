@@ -4,146 +4,82 @@ import SectionHeading from "./SectionHeading.astro";
 import CareIcon from "./CareIcon.astro";
 import { getHomepageContent } from "../data/homepageContent";
 import { getLanguage, createTranslator } from "../lib/i18n";
+// Pexels photo by Olly: pexels-olly-3757942.jpg
+import serenityPhoto from "../assets/offers/pexels-olly-3757942.jpg";
+// Pexels photo by Gustavo Fring: pexels-gustavo-fring-6870397.jpg
+import preparationPhoto from "../assets/offers/pexels-gustavo-fring-6870397.jpg";
 
 const lang = getLanguage(Astro);
 const t = createTranslator(lang);
-const homepageContent = getHomepageContent(lang);
-import referralPhoto from "../assets/offers/parrainage.jpg";
-import duoPhoto from "../assets/offers/duo.jpg";
-import duoCouplePhoto from "../assets/offers/duo-couple.jpg";
-import duoFamilyPhoto from "../assets/offers/duo-famille.jpg";
-
-const content = homepageContent.offers;
-// Alexander Suhorucov: https://www.pexels.com/photo/cheerful-diverse-friends-talking-at-table-with-coffee-in-cafe-6457517/
-// Studio 31: https://www.pexels.com/photo/backview-of-female-friends-relaxing-by-the-seaside-9502555/
-// Leonardo Zanini: https://www.pexels.com/photo/couple-walking-on-a-sunny-beach-19475229/
-// Kindel Media: https://www.pexels.com/photo/a-mother-and-son-at-the-beach-7862553/
-// Photo license: https://www.pexels.com/license/
+const content = getHomepageContent(lang).offers;
 const cards = [
   {
-    photos: [{ src: referralPhoto, alt: t("Deux amies échangent autour d’un café dans un espace chaleureux.", "Two friends chatting over coffee in a welcoming space.") }],
+    photo: preparationPhoto,
+    photoAlt: t("Une femme écoute de la musique, les yeux fermés, dans un moment de détente.", "A woman listening to music with her eyes closed in a quiet moment."),
     icon: "gift",
-    title: content.referral.title,
-    paragraphs: content.referral.paragraphs,
+    title: content.essential.title,
+    subtitle: content.essential.subtitle,
+    includes: content.essential.includes,
   },
   {
-    photos: [
-      { src: duoPhoto, alt: t("Deux personnes assises face à la mer partagent un moment de détente.", "Two people relaxing together overlooking the sea.") },
-      { src: duoCouplePhoto, alt: t("Un couple se promène main dans la main au bord de l’eau.", "A couple walking hand in hand along the shore.") },
-      { src: duoFamilyPhoto, alt: t("Une mère et son fils marchent au bord de l’eau.", "A mother and her son walking along the shore.") },
-    ],
+    photo: serenityPhoto,
+    photoAlt: t("Modelage relaxant dans un espace bien-\u00eatre lumineux.", "A relaxing massage in a bright well-being space."),
     icon: "people",
-    title: content.duo.title,
-    paragraphs: [content.duo.description],
+    title: content.signature.title,
+    subtitle: content.signature.subtitle,
+    includes: content.signature.includes,
   },
 ] as const;
-const photoSizes = "(min-width: 1024px) 488px, (min-width: 768px) calc((100vw - 3.5rem) / 2), (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)";
-const giftDecorations = [
-  "left-[4%] top-[6%] size-8 -rotate-12",
-  "right-[9%] top-[9%] size-16 rotate-12",
-  "right-[3%] top-[42%] size-10 -rotate-12",
-  "left-[5%] top-[64%] size-14 rotate-12",
-  "right-[22%] bottom-[4%] size-8 -rotate-12",
-  "left-[29%] bottom-[3%] size-10 rotate-12",
-];
+const photoSizes = "(min-width: 1024px) 600px, (min-width: 768px) calc((100vw - 3.5rem) / 2), (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)";
 ---
 
-<section id="offres" data-reveal-children data-stagger-reveal data-reveal-stagger="180" aria-labelledby="offers-heading" class="relative isolate overflow-hidden bg-mint/20">
-  <div aria-hidden="true" class="pointer-events-none absolute inset-0 text-emerald/25">
-    {giftDecorations.map((position) => (
-      <span class:list={["absolute", position]}><CareIcon name="gift" class="size-full" /></span>
-    ))}
-  </div>
-  <div class="relative mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-20">
+<section id="offres" data-reveal-children data-stagger-reveal data-reveal-stagger="180" aria-labelledby="offers-heading" class="bg-mint/20">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
     <SectionHeading id="offers-heading" title={content.title} />
-    <div class="mt-9 grid gap-2 md:grid-cols-2">
-      {cards.map(({ photos, icon, title, paragraphs }) => (
-        <article data-reveal-item data-reveal-effect="spring" class="flex min-w-0 flex-col overflow-hidden bg-midnight text-white">
-          <div role="img" aria-label={photos.map(({ alt }) => alt).join(" ")} tabindex={photos.length > 1 ? 0 : undefined} class="offer-photo-gallery aspect-[8/5] w-full overflow-hidden">
-            <div aria-hidden="true" class:list={["offer-photo-track", { "offer-photo-track--sliding": photos.length > 1 }]}>
-              {(photos.length > 1 ? [...photos, photos[0]] : photos).map(({ src }) => (
-                <div class="offer-photo-frame">
-                  <Picture
-                    src={src}
-                    alt=""
-                    formats={["avif"]}
-                    fallbackFormat="webp"
-                    width={960}
-                    height={600}
-                    widths={[320, 480, 640, 960]}
-                    sizes={photoSizes}
-                    fit="cover"
-                    position="attention"
-                    quality={70}
-                    loading="lazy"
-                    decoding="async"
-                    pictureAttributes={{ class: "block size-full" }}
-                    class="block size-full object-cover"
-                  />
-                </div>
-              ))}
-            </div>
+    <div class="mt-9 grid items-stretch gap-5 lg:grid-cols-2">
+      {cards.map(({ photo, photoAlt, icon, title, subtitle, includes }, index) => (
+        <article data-reveal-item data-reveal-effect="spring" class="flex min-w-0 flex-col overflow-hidden rounded-2xl bg-midnight text-white shadow-lg">
+          <div class="offer-photo relative aspect-[16/7] w-full overflow-hidden">
+            <Picture
+              src={photo}
+              alt={photoAlt}
+              formats={["avif"]}
+              fallbackFormat="webp"
+              width={960}
+              widths={[320, 480, 640, 960]}
+              sizes={photoSizes}
+              quality={75}
+              loading="lazy"
+              decoding="async"
+              pictureAttributes={{ class: "block size-full" }}
+              class="block size-full object-cover"
+              style={index === 0 ? "object-position: 50% 42%" : "object-position: 50% 68%"}
+            />
           </div>
           <div class="flex flex-1 flex-col items-start p-6 sm:p-8">
             <CareIcon name={icon} class="mb-5 size-8 text-champagne" />
             <h3 class="font-sans text-3xl leading-snug tracking-tight text-champagne">{title}</h3>
-            <ul class="mt-5 space-y-4 text-lg leading-relaxed text-white/90 sm:text-xl">
-              {paragraphs.map((paragraph) => <li>{paragraph}</li>)}
+            <p class="mt-4 text-lg leading-relaxed text-white/90 sm:text-xl">{subtitle}</p>
+            <p class="mt-6 text-sm font-semibold uppercase tracking-[0.14em] text-champagne">{t("Inclus", "Included")}</p>
+            <ul class="mt-3 space-y-3 text-base leading-relaxed text-white/90 sm:text-lg">
+              {includes.map((item) => <li class="flex gap-3"><span class="text-champagne" aria-hidden="true">&#10003;</span><span>{item}</span></li>)}
             </ul>
           </div>
         </article>
       ))}
     </div>
+    <aside data-reveal-item data-reveal-effect="fade-up" aria-labelledby="duo-heading" class="mt-6 flex flex-col gap-4 rounded-2xl border border-emerald/20 bg-white p-6 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-8">
+      <div class="flex items-start gap-4">
+        <CareIcon name="people" class="mt-1 size-8 shrink-0 text-emerald" />
+        <div>
+          <h3 id="duo-heading" class="text-2xl font-semibold tracking-tight text-midnight">{content.duo.title}</h3>
+          <p class="mt-2 max-w-5xl text-base leading-relaxed text-midnight/80 sm:text-lg">{content.duo.description}</p>
+        </div>
+      </div>
+    </aside>
   </div>
 </section>
 
 <style>
-  .offer-photo-track {
-    display: flex;
-    width: 100%;
-    height: 100%;
-  }
-
-  .offer-photo-frame {
-    flex: 0 0 100%;
-    min-width: 0;
-    height: 100%;
-  }
-
-  .offer-photo-track--sliding {
-    width: 400%;
-  }
-
-  .offer-photo-track--sliding .offer-photo-frame {
-    flex-basis: 25%;
-  }
-
-  .offer-photo-gallery:focus-visible {
-    outline: 2px solid var(--color-emerald);
-    outline-offset: -4px;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .offer-photo-track--sliding {
-      animation: offer-photos-scroll 18s cubic-bezier(0.45, 0, 0.2, 1) infinite;
-    }
-
-    .offer-photo-gallery:hover .offer-photo-track--sliding,
-    .offer-photo-gallery:focus-within .offer-photo-track--sliding {
-      animation-play-state: paused;
-    }
-
-    @keyframes offer-photos-scroll {
-      0%, 25% { transform: translate3d(0, 0, 0); }
-      33.3333%, 58.3333% { transform: translate3d(-25%, 0, 0); }
-      66.6667%, 91.6667% { transform: translate3d(-50%, 0, 0); }
-      100% { transform: translate3d(-75%, 0, 0); }
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .offer-photo-track--sliding { width: 100%; }
-    .offer-photo-track--sliding .offer-photo-frame { flex-basis: 100%; }
-    .offer-photo-track--sliding .offer-photo-frame:not(:first-child) { display: none; }
-  }
+  .offer-photo :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
 </style>

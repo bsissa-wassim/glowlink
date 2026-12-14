@@ -6,7 +6,7 @@ const lang = getLanguage(Astro);
 const t = createTranslator(lang);
 const homepageContent = getHomepageContent(lang);
 
-const { referral, duo } = homepageContent.offers;
+const { essential, signature, duo } = homepageContent.offers;
 ---
 
 <aside data-floating-offers aria-label={t("Offres GlowLink", "GlowLink offers")} class="floating-offers">
@@ -40,7 +40,10 @@ const { referral, duo } = homepageContent.offers;
     </header>
     <div class="floating-offers-content">
       <article>
-        <h3 class="text-sm leading-relaxed font-bold text-emerald-dark">{referral.title}</h3>
+        <h3 class="text-sm leading-relaxed font-bold text-emerald-dark">{essential.title}</h3>
+      </article>
+      <article class="mt-5 border-t border-mint pt-5">
+        <h3 class="text-sm leading-relaxed font-bold text-emerald-dark">{signature.title}</h3>
       </article>
       <article class="mt-5 border-t border-mint pt-5">
         <h3 class="text-sm leading-relaxed font-bold text-emerald-dark">{duo.title}</h3>

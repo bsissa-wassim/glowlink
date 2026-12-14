@@ -6,7 +6,7 @@ import ScrollReveal from "../components/ScrollReveal.astro";
 import portrait from "../assets/fondatrice.jpeg";
 import clinical from "../assets/specialties/founder-care.webp";
 import wellness from "../assets/wellness/founder-serenity.webp";
-import { getLanguage, localizedHref } from "../lib/i18n";
+import { getLanguage } from "../lib/i18n";
 
 export const prerender = false;
 
@@ -158,16 +158,6 @@ const entrances = ["slide-left", "fade-up-scale", "slide-right"] as const;
       <a href="mailto:info.glowlink@gmail.com" class="mt-9 inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-emerald px-7 py-4 text-lg font-semibold text-white hover:bg-midnight motion-safe:transition-colors">{copy.cta}<span aria-hidden="true">→</span></a>
     </div>
   </section>
-  <footer class="bg-midnight px-5 py-10 text-white">
-    <div class="mx-auto flex max-w-[120rem] flex-col items-center justify-between gap-6 sm:flex-row">
-      <a href={localizedHref("/", lang)} class="text-2xl font-semibold">GlowLink</a>
-      <nav aria-label={lang === "fr" ? "Pied de page" : "Footer"} class="flex flex-wrap justify-center gap-6 text-lg">
-        <a href={localizedHref("/", lang)} class="hover:text-sky">{copy.home}</a>
-        <a href={localizedHref("/#contact", lang)} class="hover:text-sky">{copy.contact}</a>
-        <a href="mailto:info.glowlink@gmail.com" class="break-all hover:text-sky">info.glowlink@gmail.com</a>
-      </nav>
-    </div>
-  </footer>
   <ScrollReveal />
 </BaseLayout>
 

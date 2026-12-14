@@ -1,21 +1,195 @@
 ---
+import { Picture } from "astro:assets";
 import SectionHeading from "./SectionHeading.astro";
 import { getHomepageContent } from "../data/homepageContent";
-import { getLanguage } from "../lib/i18n";
+import { getLanguage, createTranslator } from "../lib/i18n";
+import facialRelaxation from "../assets/articles/pexels-elly-fairytale-3865495.jpg";
+import mentalPreparation from "../assets/articles/pexels-cottonbro-4153174.jpg";
+import tunisiaStay from "../assets/tunisia/hotel-gammarth.jpg";
 
 const lang = getLanguage(Astro);
-const homepageContent = getHomepageContent(lang);
-
-const content = homepageContent.publications;
+const t = createTranslator(lang);
+const content = getHomepageContent(lang).publications;
+const rubrics = lang === "fr"
+  ? ["Préparation mentale", "L'équilibre corps-esprit", "Parenthèse bien-être"]
+  : ["Mental preparation", "Mind-body balance", "A moment for well-being"];
+const articlePhotos = [
+  { src: facialRelaxation, alt: t("Une femme se détend pendant un soin dans une ambiance douce.", "A woman relaxing during a treatment in a calm setting."), position: "50% 53%" },
+  { src: mentalPreparation, alt: t("Une femme se repose dans un lit, les yeux fermés.", "A woman resting in bed with her eyes closed."), position: "68% 50%" },
+  { src: tunisiaStay, alt: t("Vue d'un lieu de séjour en bord de mer en Tunisie.", "A seaside stay in Tunisia."), position: "50% 55%" },
+];
 ---
 
-<section id="publications" aria-labelledby="publications-heading" class="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-20">
-  <SectionHeading id="publications-heading" title={content.title} />
-  <ul class="mt-7 divide-y divide-mint">
-    {content.titles.map((title) => (
-      <li class="py-6 sm:py-8">
-        <h3 class="max-w-2xl font-sans text-2xl leading-snug tracking-tight text-emerald-dark sm:text-3xl">{title}</h3>
-      </li>
-    ))}
-  </ul>
+<section id="publications" aria-labelledby="publications-heading" class="journal-section">
+  <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+    <div class="journal-masthead">
+      <SectionHeading id="publications-heading" eyebrow={t("Le journal GlowLink", "The GlowLink Journal")} title={content.title} centered />
+      <p class="mx-auto mt-5 max-w-2xl text-center text-lg leading-relaxed text-midnight/75 sm:text-xl">
+        {t("Conseils et inspirations pour préparer votre séjour et l'aborder avec sérénité.", "Thoughtful ideas and guidance for a more serene stay in Tunisia.")}
+      </p>
+    </div>
+    <div class="journal-grid mt-12 grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">
+      {content.articles.map(({ title, paragraphs }, index) => (
+        <article class="journal-card">
+          <div class="journal-card-image">
+            <Picture
+              src={articlePhotos[index].src}
+              alt={articlePhotos[index].alt}
+              formats={["avif"]}
+              fallbackFormat="webp"
+              width={960}
+              widths={[320, 480, 640, 800, 960]}
+              sizes="(min-width: 1280px) 390px, (min-width: 768px) 45vw, calc(100vw - 2rem)"
+              quality={75}
+              loading="lazy"
+              decoding="async"
+              pictureAttributes={{ class: "block size-full" }}
+              class="block size-full object-cover"
+              style={`object-position: ${articlePhotos[index].position}`}
+            />
+          </div>
+          <div class="journal-card-content">
+            <span class="journal-meta">
+              <span class="journal-number">0{index + 1}</span>
+              <span>{rubrics[index]}</span>
+            </span>
+            <h3 id={`journal-title-${index + 1}`} class="journal-title">{title}</h3>
+            <p class="journal-teaser">{paragraphs[0]}</p>
+            <button type="button" class="journal-toggle" data-journal-open={`journal-dialog-${index + 1}`} aria-haspopup="dialog" aria-controls={`journal-dialog-${index + 1}`}>
+              <span>{t("Lire la suite", "Read more")}</span>
+              <span class="journal-arrow" aria-hidden="true">↗</span>
+            </button>
+          </div>
+          <dialog id={`journal-dialog-${index + 1}`} class="journal-dialog" aria-labelledby={`journal-dialog-title-${index + 1}`}>
+            <header class="journal-dialog-header">
+              <div>
+                <p class="journal-meta"><span class="journal-number">0{index + 1}</span><span>{rubrics[index]}</span></p>
+                <h2 id={`journal-dialog-title-${index + 1}`} class="journal-dialog-title">{title}</h2>
+              </div>
+              <button type="button" class="journal-dialog-close" data-journal-close aria-label={t("Fermer l'article", "Close article")}>
+                <span aria-hidden="true">×</span>
+              </button>
+            </header>
+            <div class="journal-dialog-body">
+              {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+          </dialog>
+        </article>
+      ))}
+    </div>
+  </div>
 </section>
+
+<style>
+  .journal-section { background: linear-gradient(180deg, #fbfaf6 0%, #f4f5ee 100%); }
+  .journal-masthead { padding-bottom: 2.25rem; border-bottom: 1px solid rgb(5 112 85 / 0.18); }
+
+  .journal-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-self: stretch;
+    border: 1px solid rgb(5 112 85 / 0.16);
+    border-radius: 1rem;
+    background: rgb(255 255 255 / 0.82);
+    box-shadow: 0 12px 35px rgb(18 42 69 / 0.055);
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  }
+
+  .journal-card:hover { border-color: rgb(5 112 85 / 0.36); box-shadow: 0 18px 42px rgb(18 42 69 / 0.1); transform: translateY(-2px); }
+
+  .journal-card-content {
+    display: flex;
+    width: 100%;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(1.35rem, 2.2vw, 2rem);
+  }
+
+  .journal-card-image { aspect-ratio: 3 / 2; overflow: hidden; border-radius: 1rem 1rem 0 0; background: #e9e6dc; }
+  .journal-card-image :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 400ms ease; }
+  .journal-card:hover .journal-card-image :global(img) { transform: scale(1.035); }
+
+  .journal-meta { display: flex; align-items: center; gap: 0.75rem; color: var(--color-emerald-dark); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; }
+  .journal-number { color: var(--color-emerald); }
+  .journal-number::after { content: ""; display: inline-block; width: 2rem; height: 1px; margin: 0 0.75rem 0.2rem; background: var(--color-champagne); }
+
+  .journal-title {
+    max-width: 34rem;
+    margin-top: 1rem;
+    color: var(--color-midnight);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.45rem, 2vw, 1.9rem);
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+  }
+
+  .journal-teaser { max-width: 34rem; margin-top: 0.85rem; color: rgb(18 42 69 / 0.76); font-size: 1rem; line-height: 1.75; }
+
+  .journal-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding: 1.5rem 0 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-emerald-dark);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .journal-toggle:focus-visible, .journal-dialog-close:focus-visible { outline: 2px solid var(--color-emerald); outline-offset: 4px; }
+  .journal-arrow { transition: transform 180ms ease; }
+  .journal-toggle:hover .journal-arrow { transform: translate(2px, -2px); }
+
+  .journal-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(46rem, calc(100vw - 2rem));
+    max-width: none;
+    max-height: min(84dvh, 58rem);
+    margin: auto;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    overflow-y: auto;
+    border: 1px solid rgb(5 112 85 / 0.18);
+    border-radius: 1.25rem;
+    background: #fff;
+    color: var(--color-midnight);
+    box-shadow: 0 28px 90px rgb(18 42 69 / 0.24);
+  }
+
+  .journal-dialog::backdrop {
+    background: rgb(18 42 40 / 0.34);
+    backdrop-filter: blur(1px) saturate(0.92);
+  }
+  .journal-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgb(5 112 85 / 0.16); }
+  .journal-dialog-title { max-width: 38rem; margin-top: 1rem; color: var(--color-midnight); font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.65rem, 4vw, 2.5rem); line-height: 1.18; letter-spacing: -0.025em; }
+  .journal-dialog-close { display: grid; width: 2.75rem; height: 2.75rem; flex: 0 0 auto; place-items: center; border: 1px solid rgb(5 112 85 / 0.18); border-radius: 9999px; background: #fbfaf6; color: var(--color-emerald-dark); font-size: 1.75rem; line-height: 1; cursor: pointer; }
+  .journal-dialog-body { display: grid; gap: 1rem; padding-top: 1.5rem; color: rgb(18 42 69 / 0.86); font-size: 1.05rem; line-height: 1.85; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .journal-card, .journal-arrow { transition: none; }
+    .journal-card:hover, .journal-toggle:hover .journal-arrow { transform: none; }
+    .journal-card-image :global(img) { transition: none; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-journal-open]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const dialogId = button.dataset.journalOpen;
+      const dialog = dialogId ? document.getElementById(dialogId) : null;
+      if (dialog instanceof HTMLDialogElement) dialog.showModal();
+    });
+  });
+
+  document.querySelectorAll<HTMLDialogElement>(".journal-dialog").forEach((dialog) => {
+    dialog.querySelector<HTMLButtonElement>("[data-journal-close]")?.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  });
+</script>
