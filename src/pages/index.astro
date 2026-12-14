@@ -24,7 +24,7 @@ const homepageContent = getHomepageContent(lang);
 ---
 
 <BaseLayout title={t("Accueil", "Home")} hero lang={lang}>
-  <nav slot="navigation" aria-label={t("Choisir la langue", "Choose language")} class="flex justify-center gap-1 lg:justify-self-end">
+  <nav slot="navigation" aria-label={t("Choisir la langue", "Choose language")} class="hidden justify-center gap-1 lg:flex lg:justify-self-end">
     {(["fr", "en"] as const).map((language) => (
       <a href={`/?lang=${language}`} lang={language} hreflang={language} aria-current={language === lang ? "true" : undefined} class:list={["flex min-h-11 min-w-11 items-center justify-center rounded-full text-sm font-semibold focus-visible:outline-sky", language === lang ? "bg-sky text-midnight" : "text-white hover:bg-white/10"]}>{language.toUpperCase()}</a>
     ))}
