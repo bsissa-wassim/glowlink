@@ -1,0 +1,44 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+import { getLanguage } from "../lib/i18n";
+
+const lang = getLanguage(Astro);
+const content = lang === "fr"
+  ? {
+      title: "Questions fréquentes",
+      items: [
+        { question: "GlowLink est-elle une clinique ou une agence de voyages ?", answer: "Ni l’un ni l’autre. GlowLink est une agence de coordination administrative, logistique et de bien-être basée au Québec. Les évaluations cliniques et les soins sont réalisés exclusivement par des médecins, chirurgiens et dentistes indépendants en Tunisie. Vous réservez vous-même vos vols et votre hébergement à l’aide de nos guides et adresses recommandées." },
+        { question: "Comment s’effectuent les paiements ?", answer: "En toute transparence : vous réglez à GlowLink ses honoraires de coordination au Canada. Les soins médicaux sont payés directement à la clinique en Tunisie, où vous pouvez bénéficier de tarifs préférentiels négociés, sans commission ajoutée par GlowLink." },
+        { question: "Comment mes documents et photos sont-ils protégés ?", answer: "GlowLink applique des mesures de protection des renseignements personnels conformément aux règles applicables au Québec, dont la Loi 25. Avec votre consentement écrit, vos documents sont transmis aux praticiens sélectionnés par des canaux sécurisés. Ils sont conservés uniquement pour les fins prévues et supprimés lorsque ces fins sont accomplies, sous réserve des délais et obligations légales applicables." },
+        { question: "Comment réserver mon appel découverte ?", answer: "Cliquez sur l’un des boutons WhatsApp du site pour contacter notre fondatrice et convenir d’un créneau pour un appel découverte gratuit de 15 minutes." },
+        { question: "Comment se passe le suivi après mon retour au Canada ?", answer: "Nous coordonnons une téléconsultation de suivi avec votre praticien en Tunisie et veillons à ce que vous receviez votre compte-rendu médical avant le vol retour. À votre demande, nous facilitons la transmission sécurisée de votre dossier clinique au professionnel de santé de votre choix au Canada. En cas d’urgence médicale au Canada, contactez immédiatement les services d’urgence locaux et activez votre assurance voyage complications." },
+      ],
+    }
+  : {
+      title: "Frequently Asked Questions",
+      items: [
+        { question: "Is GlowLink a clinic or a travel agency?", answer: "Neither. GlowLink is an administrative coordination, logistics and well-being agency based in Quebec. Clinical assessments and care are provided exclusively by independent physicians, surgeons and dentists in Tunisia. You book your own flights and accommodation using our guides and recommended contacts." },
+        { question: "How are payments handled?", answer: "Transparently: you pay GlowLink its coordination fees in Canada. Medical care is paid directly to the clinic in Tunisia, where you may benefit from negotiated preferential rates, with no commission added by GlowLink." },
+        { question: "How are my documents and photos protected?", answer: "GlowLink applies personal information safeguards in accordance with applicable Quebec requirements, including Law 25. With your written consent, your documents are sent to selected practitioners through secure channels. They are kept only for the stated purposes and deleted once those purposes have been fulfilled, subject to applicable legal retention periods and obligations." },
+        { question: "How do I book my discovery call?", answer: "Click any WhatsApp button on the website to contact our founder and arrange a free 15-minute discovery call." },
+        { question: "What happens after I return to Canada?", answer: "We coordinate a follow-up teleconsultation with your practitioner in Tunisia and make sure you receive your medical report before your return flight. At your request, we help securely transmit your clinical file to a healthcare professional of your choice in Canada. In a medical emergency in Canada, contact local emergency services immediately and activate your travel complications insurance." },
+      ],
+    };
+---
+
+<section id="faq" aria-labelledby="faq-heading" class="bg-white px-4 py-14 sm:px-6 sm:py-20">
+  <div class="mx-auto max-w-5xl">
+    <SectionHeading id="faq-heading" title={content.title} centered />
+    <div class="mt-8 divide-y divide-sage/40 border-y border-sage/40">
+      {content.items.map(({ question, answer }, index) => (
+        <details class="group" open={index === 0}>
+          <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-5 py-5 text-lg font-semibold text-midnight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald sm:text-xl [&::-webkit-details-marker]:hidden">
+            {question}
+            <span aria-hidden="true" class="relative size-5 shrink-0 text-emerald"><span class="absolute left-0 top-1/2 h-0.5 w-5 bg-current"></span><span class="absolute left-1/2 top-0 h-5 w-0.5 bg-current group-open:hidden"></span></span>
+          </summary>
+          <p class="max-w-4xl pb-6 pr-7 text-base leading-relaxed text-midnight/80 sm:pr-12 sm:text-lg">{answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

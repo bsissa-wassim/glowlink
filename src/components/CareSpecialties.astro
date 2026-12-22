@@ -1,21 +1,22 @@
 ---
 import { Picture } from "astro:assets";
 import SectionHeading from "./SectionHeading.astro";
-import aestheticBackground from "../assets/specialties/esthetique.jpg";
+import aestheticBackground from "../assets/specialties/pexels-farhadirani-34775443.jpg";
 import dentalBackground from "../assets/specialties/dentaire.jpg";
 import eyeBackground from "../assets/specialties/ophtalmologie.jpg";
 import { getHomepageContent } from "../data/homepageContent";
-import { getLanguage } from "../lib/i18n";
+import { getLanguage, localizedHref } from "../lib/i18n";
 
 const lang = getLanguage(Astro);
 const homepageContent = getHomepageContent(lang);
 
 // Photos / Pexels license: https://www.pexels.com/license/
 const specialties = [
-  { id: "chirurgie-esthetique", src: aestheticBackground, position: "38% 45%", credit: "Anna Shvets", source: "https://www.pexels.com/photo/a-woman-consulting-with-a-cosmetologist-doctor-4586740/" },
+  { id: "chirurgie-esthetique", src: aestheticBackground, position: "38% 45%", credit: "Farhad Irani", source: "https://www.pexels.com/@farhadirani/" },
   { id: "soins-dentaires", src: dentalBackground, position: "65% 40%", credit: "Gustavo Fring", source: "https://www.pexels.com/photo/dentist-treating-womans-teeth-5622010/" },
   { id: "ophtalmologie", src: eyeBackground, position: "50% 35%", credit: "Ksenia Chernaya", source: "https://www.pexels.com/photo/woman-examining-vision-with-microscope-5752299/" },
 ] as const;
+const destinations = ["/chirurgie-esthetique", "/soins-dentaires", "/ophtalmologie"] as const;
 const photoSizes = "(min-width: 1920px) 611px, (min-width: 1024px) calc((100vw - 88px) / 3), (min-width: 768px) calc((100vw - 60px) / 2), calc(100vw - 32px)";
 ---
 
@@ -27,7 +28,7 @@ const photoSizes = "(min-width: 1920px) 611px, (min-width: 1024px) calc((100vw -
     <div aria-hidden="true" class="mx-auto mt-8 h-[2px] w-1/2 max-w-4xl bg-midnight"></div>
     <ul aria-labelledby="specialties-heading specialties-categories" class="mx-auto mt-10 grid max-w-[120rem] gap-3 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-3 lg:px-8">
       {specialties.map(({ id, src, position, credit, source }, index) => (
-        <li id={id} data-reveal-item data-reveal-effect="scale" tabindex="0" aria-labelledby={`${id}-heading`} class="specialty-card relative isolate aspect-[3/4] min-w-0 scroll-mt-8 overflow-hidden bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-midnight">
+        <li id={id} data-reveal-item data-reveal-effect="scale" aria-labelledby={`${id}-heading`} class="specialty-card relative isolate aspect-[3/4] min-w-0 scroll-mt-8 overflow-hidden bg-white">
           <Picture
             src={src}
             alt=""
@@ -46,6 +47,7 @@ const photoSizes = "(min-width: 1920px) 611px, (min-width: 1024px) calc((100vw -
             data-photo-source={source}
           />
           <div class="specialty-overlay pointer-events-none absolute inset-0" aria-hidden="true"></div>
+          <a href={localizedHref(destinations[index], lang)} aria-labelledby={`${id}-heading`} class="absolute inset-0 z-10 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-sky"></a>
           <h3 id={`${id}-heading`} class="specialty-label pointer-events-none absolute inset-0 flex items-center justify-center px-6 text-center text-2xl leading-relaxed font-medium tracking-[0.08em] text-white uppercase sm:text-3xl xl:px-8 2xl:text-4xl">{homepageContent.specialties.rows[index]}</h3>
         </li>
       ))}
@@ -70,8 +72,8 @@ const photoSizes = "(min-width: 1920px) 611px, (min-width: 1024px) calc((100vw -
 
     .specialty-card:hover .specialty-overlay,
     .specialty-card:hover .specialty-label,
-    .specialty-card:focus .specialty-overlay,
-    .specialty-card:focus .specialty-label {
+    .specialty-card:focus-within .specialty-overlay,
+    .specialty-card:focus-within .specialty-label {
       opacity: 1;
     }
   }

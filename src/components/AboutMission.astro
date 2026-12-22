@@ -15,10 +15,10 @@ const { about, mission } = homepageContent;
 const chapterEntrances = ["slide-left", "slide-right", "fade-up-scale"] as const;
 const chapterIcons = ["globe", "clinic", "leaf"] as const;
 const chapters = about.career.map((chapter, index) => {
-  const separator = chapter.indexOf(" : ");
+  const separator = chapter.indexOf(". ");
   return {
-    title: chapter.slice(0, separator + 2).replace(/^\d+\s*\/\s*/, ""),
-    description: chapter.slice(separator + 3),
+    title: chapter.slice(0, separator).replace(/^\d+\s*\/\s*/, ""),
+    description: chapter.slice(separator + 2),
     icon: chapterIcons[index],
     entrance: chapterEntrances[index],
   };

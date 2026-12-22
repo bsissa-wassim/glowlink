@@ -5,9 +5,9 @@ import CareIcon from "../components/CareIcon.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import ScrollReveal from "../components/ScrollReveal.astro";
 import { conceptContent } from "../data/conceptContent";
-import { getLanguage, createTranslator, localizedHref } from "../lib/i18n";
-import clinical from "../assets/specialties/concept-clinical.webp";
-import wellness from "../assets/wellness/concept-relaxation.webp";
+import { getLanguage, createTranslator, whatsappDiscoveryUrl } from "../lib/i18n";
+import clinical from "../assets/wellness/pexels-anhelina-vasylyk-734724285-34159000.jpg";
+import wellness from "../assets/wellness/pexels-shvets-production-7176288.jpg";
 
 export const prerender = false;
 const lang = getLanguage(Astro);
@@ -33,8 +33,8 @@ const entrances = ["slide-left", "fade-up-scale", "slide-right"] as const;
         <p class="mt-7 max-w-2xl text-lg leading-relaxed text-midnight/85 sm:text-xl">{copy.hero.text}</p>
       </div>
       <div class="grid grid-cols-2 gap-3 sm:gap-5">
-        <Picture src={clinical} alt={t("Une soignante à l’écoute d’une patiente dans un cabinet lumineux", "A healthcare professional listening to a patient in a bright consultation room")} formats={["avif"]} fallbackFormat="webp" widths={[320, 480, 640]} sizes="(min-width: 1024px) 20vw, 45vw" loading="eager" fetchpriority="high" pictureAttributes={{ class: "block overflow-hidden rounded-2xl" }} class="aspect-[3/5] h-full w-full object-cover object-[35%_center]" />
-        <Picture src={wellness} alt={t("Massage relaxant dans un espace bien-être face à la Méditerranée", "A relaxing massage in a wellness suite overlooking the Mediterranean")} formats={["avif"]} fallbackFormat="webp" widths={[320, 480, 640]} sizes="(min-width: 1024px) 20vw, 45vw" loading="eager" pictureAttributes={{ class: "mt-8 block overflow-hidden rounded-2xl" }} class="aspect-[3/5] h-full w-full object-cover" />
+        <Picture src={clinical} alt={t("Une praticienne échange avec une cliente lors d'une consultation", "A practitioner speaking with a client during a consultation")} formats={["avif"]} fallbackFormat="webp" widths={[320, 480, 640]} sizes="(min-width: 1024px) 20vw, 45vw" loading="eager" fetchpriority="high" pictureAttributes={{ class: "block overflow-hidden rounded-2xl" }} class="aspect-[3/5] h-full w-full object-cover object-[35%_center]" />
+        <Picture src={wellness} alt={t("Une praticienne échange avec une cliente lors d'une consultation", "A practitioner speaking with a client during a consultation")} formats={["avif"]} fallbackFormat="webp" widths={[320, 480, 640]} sizes="(min-width: 1024px) 20vw, 45vw" loading="eager" pictureAttributes={{ class: "mt-8 block overflow-hidden rounded-2xl" }} class="aspect-[3/5] h-full w-full object-cover" />
       </div>
     </div>
   </section>
@@ -102,27 +102,10 @@ const entrances = ["slide-left", "fade-up-scale", "slide-right"] as const;
     </div>
   </section>
 
-  <section id="faq" data-reveal-children aria-labelledby="concept-faq-heading" class="scroll-mt-8 bg-white py-14 sm:py-20">
-    <div class="concept-container">
-      <SectionHeading id="concept-faq-heading" title={copy.faqTitle} tone="midnight" centered />
-      <div data-stagger-reveal data-reveal-stagger="120" class="mx-auto mt-10 max-w-4xl divide-y divide-sage/40 border-y border-sage/40">
-        {copy.faqs.map((faq) => (
-          <details data-reveal-item data-reveal-effect="fade-up-scale" class="group">
-            <summary class="flex min-h-20 cursor-pointer list-none items-center justify-between gap-6 py-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald [&::-webkit-details-marker]:hidden">
-              <h3 class="text-lg leading-snug text-midnight sm:text-xl">{faq.question}</h3>
-              <span aria-hidden="true" class="relative size-5 shrink-0 text-emerald"><span class="absolute left-0 top-1/2 h-0.5 w-5 bg-current"></span><span class="absolute left-1/2 top-0 h-5 w-0.5 bg-current group-open:hidden"></span></span>
-            </summary>
-            <p class="pb-7 pr-6 text-lg leading-relaxed text-midnight/80 sm:pr-12">{faq.answer}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <section aria-labelledby="concept-assessment-heading" class="bg-midnight py-16 text-center text-white sm:py-20">
     <div class="concept-container">
       <h2 id="concept-assessment-heading" class="mx-auto max-w-4xl text-3xl leading-tight tracking-tight sm:text-5xl">{copy.cta.title}</h2>
-      <a href={localizedHref("/#contact", lang)} class="mt-9 inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-emerald px-7 py-4 text-lg font-semibold text-white hover:bg-emerald/80 focus-visible:outline-sky motion-safe:transition-colors">{copy.cta.button}<span aria-hidden="true">→</span></a>
+      <a href={whatsappDiscoveryUrl} target="_blank" rel="noopener noreferrer" class="mt-9 inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-emerald px-7 py-4 text-lg font-semibold text-white hover:bg-emerald/80 focus-visible:outline-sky motion-safe:transition-colors">{copy.cta.button}<span aria-hidden="true">→</span></a>
     </div>
   </section>
   <ScrollReveal />

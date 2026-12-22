@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getLanguage, createTranslator } from "../lib/i18n";
+
+export const prerender = false;
+const lang = getLanguage(Astro);
+const t = createTranslator(lang);
+const title = t("Politique de confidentialité (Loi 25)", "Privacy Policy (Law 25)");
+---
+
+<BaseLayout title={title} lang={lang}>
+  <Fragment slot="head">
+    <meta name="description" content={t("Politique de confidentialité de GlowLink et renseignements sur la protection des renseignements personnels au Québec.", "GlowLink privacy policy and information about personal information protection in Quebec.")} />
+  </Fragment>
+  <article class="prose prose-lg mt-8 max-w-none text-midnight">
+    <h2>{t("Responsable de la protection des renseignements personnels", "Personal information protection officer")}</h2>
+    <p>{t("Cheima Kochbati est la Responsable de la protection des renseignements personnels de GlowLink. Vous pouvez la joindre à info.glowlink@gmail.com.", "Cheima Kochbati is GlowLink's Personal Information Protection Officer. You can reach her at info.glowlink@gmail.com.")}</p>
+    <h2>{t("Chiffrement, transfert et suppression", "Encryption, transfers and deletion")}</h2>
+    <p>{t("Les renseignements personnels et documents transmis dans le cadre d'un mandat sont protégés par chiffrement. Leur transfert à un praticien indépendant sélectionné en Tunisie est encadré et ne s'effectue qu'après votre consentement écrit. Les renseignements concernés sont supprimés définitivement à J+30 ou à J+60, selon la catégorie applicable.", "Personal information and documents shared as part of a mandate are protected by encryption. Their transfer to a selected independent practitioner in Tunisia is controlled and takes place only after your written consent. The relevant information is permanently deleted at day 30 or day 60, depending on the applicable category.")}</p>
+    <p>{t("Dernière mise à jour : 22 décembre 2026.", "Last updated: December 22, 2026.")}</p>
+    <p>{t("GlowLink accorde de l’importance à la protection des renseignements personnels. Cette politique explique, en termes généraux, comment les renseignements peuvent être recueillis lorsque vous utilisez le site ou communiquez avec nous.", "GlowLink values the protection of personal information. This policy explains, in general terms, how information may be collected when you use this website or contact us.")}</p>
+    <h2>{t("Renseignements recueillis", "Information we collect")}</h2>
+    <p>{t("Les renseignements que vous choisissez de fournir (par exemple votre nom, vos coordonnées et le contenu de votre demande) peuvent être utilisés pour répondre à votre message et assurer le suivi demandé. Le site peut aussi traiter des données techniques nécessaires à son fonctionnement. N’envoyez pas de renseignements médicaux sensibles par le formulaire de contact, par courriel ou par messagerie sans en avoir discuté avec un professionnel de santé.", "Information you choose to provide (such as your name, contact details and the content of your request) may be used to respond and provide the follow-up you request. The website may also process technical data needed to operate it. Do not send sensitive medical information through contact channels without first discussing this with a healthcare professional.")}</p>
+    <h2>{t("Utilisation et communication", "Use and disclosure")}</h2>
+    <p>{t("Les renseignements sont utilisés aux fins décrites ci-dessus et ne sont communiqués que lorsque cela est nécessaire pour répondre à votre demande, exploiter les outils utilisés pour le site ou respecter une obligation légale. Les services tiers, notamment WhatsApp lorsque vous choisissez de l’utiliser, appliquent leurs propres conditions et politiques de confidentialité.", "Information is used for the purposes described above and disclosed only when needed to respond to your request, operate website tools or meet a legal obligation. Third-party services, including WhatsApp when you choose to use it, have their own terms and privacy policies.")}</p>
+    <h2>{t("Conservation et sécurité", "Retention and security")}</h2>
+    <p>{t("GlowLink prend des mesures raisonnables pour protéger les renseignements contre l’accès, l’utilisation ou la communication non autorisés. La durée de conservation dépend de la nature de la demande et des obligations applicables. Aucun moyen de transmission ou de stockage n’offre une sécurité absolue.", "GlowLink takes reasonable steps to protect information from unauthorized access, use or disclosure. Retention depends on the nature of the request and applicable obligations. No method of transmission or storage is completely secure.")}</p>
+    <h2>{t("Vos droits et contact", "Your rights and contact")}</h2>
+    <p>{t("Sous réserve des conditions et exceptions prévues par la loi, vous pouvez demander l’accès aux renseignements personnels vous concernant ou leur rectification, et poser des questions sur leur traitement. Écrivez à info.glowlink@gmail.com. Pour une demande urgente, évitez d’inclure des renseignements sensibles dans votre message.", "Subject to legal conditions and exceptions, you may request access to or correction of personal information about you, and ask questions about its handling. Contact info.glowlink@gmail.com. For urgent requests, avoid including sensitive information in your message.")}</p>
+    <p>{t("GlowLink est une agence de coordination et de services de bien-être non cliniques. GlowLink n’est pas un établissement de santé, n’exerce pas la médecine et ne fournit ni avis, ni diagnostic, ni soin médical. Les actes médicaux sont réalisés indépendamment par les professionnels de santé concernés.", "GlowLink provides coordination and non-clinical well-being services. GlowLink is not a healthcare facility, does not practise medicine and does not provide medical advice, diagnoses or care. Medical procedures are performed independently by the relevant healthcare professionals.")}</p>
+  </article>
+</BaseLayout>

@@ -2,16 +2,30 @@
 import Navigation from "../components/Navigation.astro";
 import Chatbot from "../components/Chatbot.astro";
 import "../styles/global.css";
-import { getLanguage, createTranslator, localizedHref } from "../lib/i18n";
+import { getLanguage, createTranslator, localizedHref, whatsappDiscoveryUrl } from "../lib/i18n";
 
 interface Props {
   title: string;
   hero?: boolean;
+  hideTitle?: boolean;
+  wide?: boolean;
   lang?: "fr" | "en";
 }
 
-const { title, hero = false, lang = getLanguage(Astro) } = Astro.props;
+const { title, hero = false, hideTitle = false, wide = false, lang = getLanguage(Astro) } = Astro.props;
 const t = createTranslator(lang);
+const footerLinks = [
+  { label: t("Accueil", "Home"), href: localizedHref("/", lang) },
+  { label: t("À propos", "About"), href: localizedHref("/a-propos", lang) },
+  { label: t("Domaines coordonnés", "Coordinated specialties"), href: localizedHref("/#specialites", lang) },
+  { label: t("Votre parcours", "Your journey"), href: localizedHref("/experience-centree-patient", lang) },
+  { label: t("Journal Bien-Être", "Wellness Journal"), href: localizedHref("/blog", lang) },
+  { label: t("Politique de confidentialité (Loi 25)", "Privacy policy (Law 25)"), href: localizedHref("/politique-confidentialite", lang) },
+  { label: t("Contact WhatsApp", "Contact on WhatsApp"), href: whatsappDiscoveryUrl, external: true },
+];
+const footerNotice = lang === "fr"
+  ? "GlowLink est une agence de coordination logistique, d'accompagnement administratif et de services de bien-être non cliniques basée au Québec (Canada). GlowLink n'est pas un établissement de santé, n'exerce pas la médecine et ne fournit aucun avis, diagnostic ou soin médical. GlowLink n'agit pas à titre d'agence de voyages et ne vend ni billets d'avion ni hébergements. Tous les actes médicaux, dentaires et chirurgicaux sont réalisés de façon indépendante par des praticiens agréés en Tunisie."
+  : "GlowLink is a non-clinical logistics coordination, administrative support and well-being services agency based in Quebec, Canada. GlowLink is not a healthcare facility, does not practise medicine and does not provide medical advice, diagnoses or care. GlowLink does not act as a travel agency and does not sell flights or accommodation. All medical, dental and surgical procedures are performed independently by licensed practitioners in Tunisia.";
 if (Astro.cookies.get("glowlink-lang")?.value !== lang) {
   Astro.cookies.set("glowlink-lang", lang, { path: "/", sameSite: "lax", secure: Astro.url.protocol === "https:", httpOnly: true, maxAge: 60 * 60 * 24 * 365 });
 }
@@ -30,13 +44,15 @@ Astro.response.headers.set("Cache-Control", "private, no-store");
     <slot name="head" />
   </head>
   <body class="min-h-screen">
-    <Navigation lang={lang}><slot name="navigation" /></Navigation>
+    <Navigation lang={lang} />
     <main class:list={[
       hero
         ? "w-full min-w-0"
-        : "mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12",
+        : wide
+          ? "mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12"
+          : "mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12",
     ]}>
-      {!hero && (
+      {!hero && !hideTitle && (
         <h1 class="text-3xl font-bold tracking-tight text-emerald-dark sm:text-4xl">{title}</h1>
       )}
       <slot />
@@ -47,16 +63,13 @@ Astro.response.headers.set("Cache-Control", "private, no-store");
         <div class="flex flex-col items-center justify-between gap-6 sm:flex-row">
           <a href={localizedHref("/", lang)} class="text-2xl font-semibold">GlowLink</a>
           <nav aria-label={t("Pied de page", "Footer")} class="flex flex-wrap justify-center gap-6 text-base sm:text-lg">
-            <a href={localizedHref("/", lang)} class="hover:text-sky">{t("Accueil", "Home")}</a>
-            <a href={localizedHref("/#contact", lang)} class="hover:text-sky">{t("Contact", "Contact")}</a>
-            <a href="mailto:info.glowlink@gmail.com" class="break-all hover:text-sky">info.glowlink@gmail.com</a>
+            {footerLinks.map(({ label, href, external }) => (
+              <a href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined} class="hover:text-sky">{label}</a>
+            ))}
           </nav>
         </div>
         <aside aria-label={t("Avis important", "Important notice")} class="mt-8 border-t border-white/20 pt-6 text-sm leading-relaxed text-white/80 sm:text-base">
-          <p><strong class="font-semibold text-white">{t("Avis important :", "Important notice:")}</strong> {t(
-            "GlowLink est une agence de coordination logistique, d'accompagnement administratif et de services de bien-être non cliniques. GlowLink n'est pas un établissement de santé, n'exerce pas la médecine et ne fournit aucun avis, diagnostic ou soin médical. Tous les actes médicaux, dentaires et chirurgicaux sont réalisés de façon indépendante par des praticiens agréés en Tunisie.",
-            "GlowLink is an agency providing logistical coordination, administrative support and non-clinical well-being services. GlowLink is not a healthcare facility, does not practise medicine and does not provide medical advice, diagnoses or care. All medical, dental and surgical procedures are performed independently by licensed practitioners in Tunisia."
-          )}</p>
+          <p><strong class="font-semibold text-white">{t("Avis important :", "Important notice:")}</strong> {footerNotice}</p>
         </aside>
         <p class="mt-6 border-t border-white/20 pt-5 text-center text-sm text-white/65">© 2026 GlowLink</p>
       </div>

@@ -1,0 +1,54 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import CareIcon from "./CareIcon.astro";
+import { getLanguage, whatsappDiscoveryUrl } from "../lib/i18n";
+import { specialtyPages } from "../data/specialtyPages";
+
+interface Props { specialty: keyof typeof specialtyPages; heroImage?: ImageMetadata; }
+const { specialty, heroImage } = Astro.props;
+const lang = getLanguage(Astro);
+const content = specialtyPages[specialty][lang];
+const aestheticIcons = ["shield", "conversation", "globe", "leaf"] as const;
+---
+
+<BaseLayout title={content.title} lang={lang} hero={Boolean(heroImage)}>
+  <Fragment slot="head">
+    <meta name="description" content={content.intro} />
+  </Fragment>
+  {heroImage && (
+    <section aria-labelledby="specialty-hero-heading" class="grid overflow-hidden bg-midnight text-white md:min-h-[32rem] md:grid-cols-[0.9fr_1.1fr]">
+      <div class="order-2 flex flex-col justify-center px-5 py-10 sm:px-8 sm:py-14 md:order-1 lg:px-14">
+        <h1 id="specialty-hero-heading" class="max-w-2xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">{content.title}</h1>
+        <p class="mt-6 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">{content.intro}</p>
+      </div>
+      <Picture src={heroImage} alt={lang === "fr" ? "Soin esthétique du visage en cours" : "A facial aesthetic treatment in progress"} formats={["avif"]} fallbackFormat="webp" widths={[640, 960, 1280, 1600]} sizes="(min-width: 768px) 55vw, 100vw" quality={80} loading="eager" fetchpriority="high" pictureAttributes={{ class: "order-1 block h-full min-h-[18rem] md:order-2 md:min-h-0" }} class="size-full object-cover object-center" />
+    </section>
+  )}
+  <article class:list={[heroImage ? "mt-10 pb-12 sm:mt-14 sm:pb-16" : "mt-8 sm:mt-10", "px-4 sm:px-6 lg:px-8"]}>
+    {!heroImage && <p class="max-w-4xl text-lg leading-relaxed text-midnight/85 sm:text-xl">{content.intro}</p>}
+    <section aria-labelledby="coordination-heading" class="mt-10">
+      <h2 id="coordination-heading" class="text-2xl font-semibold tracking-tight text-midnight sm:text-3xl">{content.heading}</h2>
+      <ul class:list={["mt-6 grid gap-5", "md:grid-cols-2"]}>
+        {content.items.map(([title, text], index) => (
+          <li class:list={[
+            "min-w-0 rounded-[20px] p-6 sm:p-8",
+            specialty === "ophthalmology"
+              ? "flex min-h-[24rem] flex-col bg-sage/20 text-midnight"
+              : "flex min-h-[24rem] flex-col bg-sky text-midnight",
+          ]}>
+            {(
+              <>
+                <span class:list={["flex size-16 items-center justify-center rounded-3xl bg-white", specialty === "ophthalmology" ? "text-sage" : "text-emerald"]}><CareIcon name={aestheticIcons[index]} class="size-8" /></span>
+                <h3 class="mt-6 text-2xl font-bold leading-snug tracking-tight text-midnight">{title}</h3>
+                <p class="mt-5 border-t border-midnight/15 pt-5 text-lg leading-relaxed text-midnight/85">{text}</p>
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+    <a href={whatsappDiscoveryUrl} target="_blank" rel="noopener noreferrer" class="mt-9 inline-flex min-h-12 items-center justify-center rounded-full bg-emerald px-6 py-3 text-base font-semibold text-white hover:bg-emerald/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald">{content.cta}</a>
+  </article>
+</BaseLayout>

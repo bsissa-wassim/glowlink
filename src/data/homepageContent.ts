@@ -2,7 +2,7 @@
 export const homepageContent = {
   "hero": {
     "title": "Votre bien-être commence avant votre soin.",
-    "description": "Corps et esprit enfin réunis. Notre agence de coordination et de bien-être réinvente votre parcours grâce à une approche holistique et centrée sur la sérénité. Vivez chaque étape en toute tranquillité, entre préparation mentale au Canada et accompagnement logistique personnalisé en Tunisie."
+    "description": "Corps et esprit enfin réunis. Notre agence de coordination administrative, logistique et de bien-être réinvente votre parcours grâce à une approche holistique centrée sur la sérénité. Vivez chaque étape en toute tranquillité, entre préparation mentale au Canada et accompagnement personnalisé en Tunisie."
   },
   "philosophy": {
     "title": " Philosophie & Approche Holistique (Mind-Body Connection)",
@@ -14,24 +14,24 @@ export const homepageContent = {
     "steps": [
       {
         "icon": "conversation",
-        "title": "Étape 1 : Préparation Bien-Être à Distance (Avant le voyage)",
-        "description": "Avant votre départ depuis le Canada, les États-Unis ou l'Europe, vous bénéficiez d'un accompagnement relaxation personnalisé (audios apaisants, méditation guidée, techniques de respiration) pour aborder le voyage et votre démarche en toute sérénité."
+        "title": "Étape 1 : Préparation Bien-Être & Respiration (Avant le voyage)",
+        "description": "Depuis le Canada ou l'international, vous bénéficiez avant le départ d'un accompagnement relaxation personnalisé, avec respiration guidée et audios apaisants, pour préparer votre esprit sereinement."
       },
       {
         "icon": "leaf",
-        "title": "Étape 2 :  La Journée Sérénité (À votre arrivée à Tunis)",
-        "description": "24 h à 48 h avant l'intervention (sous réserve de l'accord médical) : Une pause dédiée à la détente dans un espace bien-être partenaire (modelage apaisant, aromathérapie, ambiance cocooning) pour relâcher les tensions. "
+        "title": "Étape 2 : Coordination Administrative & Mise en Relation",
+        "description": "Avec votre autorisation, nous coordonnons la transmission sécurisée de votre dossier, votre téléconsultation préopératoire avec le praticien en Tunisie, l'accès aux tarifs préférentiels négociés et l'accueil assuré par la clinique partenaire."
       },
       {
         "icon": "gift",
-        "title": "Étape 3 :  Le Réconfort & Accompagnement Post-Séjour",
-        "description": "Dès votre retour en hébergement : Remise de notre 'Glow Box' (plaid ultra-doux, sélection de tisanes apaisantes, masque de nuit en soie, lettre personnalisée) et coordination logistique attentive pour favoriser votre confort durant votre récupération. "
+        "title": "Étape 3 : Le Réconfort (« Glow Box ») & Coordination Post-Séjour",
+        "description": "Après l'intervention, recevez la Glow Box pour la convalescence et le vol retour. Nous coordonnons les rendez-vous de contrôle, la récupération des documents de sortie et, avec votre autorisation, la transmission du dossier au professionnel de santé de votre choix au Canada."
       }
     ]
   },
   "specialties": {
     "title": "Domaines d'accompagnement logistique",
-    "header": "Nous assurons la coordination administrative, le transport et le bien-être pour vos démarches en :",
+    "header": "Nous assurons la coordination administrative, la mise en relation et la préparation bien-être pour vos démarches en :",
     "rows": [
       "Chirurgie Esthétique & Plastique",
       "Soins & Chirurgie Dentaire",
@@ -42,11 +42,11 @@ export const homepageContent = {
     "label": "À PROPOS DE GLOWLINK",
     "title": "Allier rigueur logistique et approche bien-être pour un parcours d'exception.",
     "description": "GlowLink est née d'une conviction simple : organiser une intervention à l'étranger ne devrait jamais être une source de stress, mais une démarche fluide vécue en toute sérénité.",
-    "founder": "Fondée par Cheima Kochbati, l'agence reflète un parcours d'excellence unique : ",
+    "founder": "Fondée par Cheima Kochbati, GlowLink reflète une double expertise rare réunissant la connaissance du terrain hospitalier international et la gestion des services de santé au Canada.",
     "career": [
-      "01 / International — La rigueur du soin : Une compréhension approfondie des environnements hospitaliers internationaux (Tunisie, Arabie Saoudite, Dubaï) issue d'un parcours initial en milieu chirurgical à l'étranger, offrant une maîtrise précise des étapes d'un séjour médical.",
-      "02 / Canada — Une vision globale de la santé : L'obtention d'une maîtrise en gestion des services de santé au Canada, permettant de structurer une coordination logistique et administrative rigoureuse à chaque étape de votre démarche.",
-      "03 / Aujourd'hui — L'engagement GlowLink : L'alliance de cette expertise en gestion de parcours de santé et d'une approche holistique (préparation mentale, bien-être et accompagnement logistique après le séjour) pour vous offrir une expérience sereine et organisée."
+      "01 / International : La compréhension du terrain. Une maîtrise concrète des environnements hospitaliers internationaux (Tunisie, Arabie Saoudite, Dubaï), issue d'une expérience passée en milieu chirurgical à l'étranger et permettant d'anticiper les étapes logistiques d'un séjour de soins.",
+      "02 / Canada : Une vision structurée de la gestion. Une maîtrise en gestion des services de santé obtenue au Canada, au service d'une coordination administrative rigoureuse et confidentielle, conforme aux exigences nord-américaines.",
+      "03 / Aujourd'hui : L'engagement GlowLink. L'alliance d'une expertise en organisation de parcours, à titre strictement administratif et non clinique, et d'une approche bien-être fondée sur la préparation respiratoire et l'accompagnement humain."
     ]
   },
   "mission": {
@@ -77,28 +77,32 @@ export const homepageContent = {
   },
   "offers": {
     "title": "Nos Formules d'Accompagnement",
+    "subtitle": "Des formules transparentes, adaptées à vos besoins. Nos honoraires de coordination sont établis sur devis personnalisé lors de votre appel découverte et sont totalement distincts des frais médicaux réglés directement auprès de la clinique.",
     "essential": {
-      "title": "Formule 1 – L'Essentiel Sérénité (Préparation & Coordination)",
-      "subtitle": "Idéal pour les clients autonomes sur place souhaitant une préparation mentale avant le départ et une logistique fluide.",
+      "title": "Formule Standard – L'Essentiel Sérénité",
+      "subtitle": "Idéale pour les personnes autonomes souhaitant une organisation administrative rigoureuse, des tarifs partenaires négociés et une préparation apaisante avant le départ.",
       "includes": [
-        "Séances individuelles de respiration et méditation guidée avant le départ (Canada), avec audios de relaxation.",
-        "Transmission sécurisée de votre dossier médical au praticien en Tunisie.",
-        "Accueil personnalisé à l'aéroport de Tunis et transferts privés entre l'hébergement et la clinique."
+        "Analyse administrative de votre demande et, avec votre autorisation, transmission sécurisée de votre dossier médical au praticien en Tunisie, dans le respect de la Loi 25.",
+        "Organisation de votre téléconsultation préopératoire avec le praticien en Tunisie et accès aux tarifs préférentiels négociés, sans commission ajoutée.",
+        "Coordination du calendrier des rendez-vous et de votre accueil sur place, pris en charge directement par la clinique partenaire.",
+        "Guide pratique complet Kit Client : checklist voyage, recommandations d'assurances et sélection d'hébergements proches de la clinique.",
+        "Préparation apaisante avant le départ avec respiration guidée et audios de relaxation."
       ]
     },
     "signature": {
-      "title": "Formule 2 – L'Expérience Signature GlowLink (Accompagnement Intégral)",
-      "subtitle": "Notre accompagnement complet, de votre préparation au Canada jusqu'à votre confort après votre retour.",
+      "title": "Formule Signature (VIP) – Accompagnement Intégral",
+      "subtitle": "Un accompagnement sur mesure de haute attention, pensé pour les personnes souhaitant une sérénité maximale avant, pendant et après leur séjour.",
       "includes": [
-        "Tout ce qui est inclus dans la Formule 1.",
-        "Demi-journée détente avant l'intervention dans un espace bien-être partenaire (modelage apaisant et aromathérapie, selon accord médical).",
-        "Coffret confort « Glow Box » dès votre retour en hébergement.",
-        "Assistance logistique quotidienne sur place et suivi bien-être à distance à votre retour."
+        "Tout ce qui est inclus dans la Formule Standard.",
+        "Au choix : séance individuelle de respiration et relaxation avant votre vol depuis le Canada OU accès privilégié au centre spa de l'hôtel recommandé à Tunis, à tarif partenaire négocié et sur réservation directe, avant l'intervention et selon l'avis médical.",
+        "Coffret cadeau nomade « Glow Box » remis après l'intervention pour accompagner la convalescence et le vol retour : masque de sommeil en pure soie, brume d'oreiller format voyage à la fleur d'oranger, baume hydratant, pilulier nomade design, mot personnalisé et mini Carnet de Route.",
+        "Assistance de coordination logistique quotidienne sur place et suivi bien-être à distance au retour.",
+        "Coordination des rendez-vous de contrôle sur place, organisation d'une téléconsultation de suivi avec votre praticien en Tunisie après votre retour et, avec votre autorisation, aide à la transmission du dossier clinique au professionnel de santé de votre choix au Canada. Le suivi médical est assuré par les professionnels de santé concernés."
       ]
     },
     "duo": {
       "title": "Option Duo & Accompagnant",
-      "description": "Vous voyagez accompagné(e) d'un proche ou réservez à deux ? Bénéficiez d'un tarif préférentiel sur l'accueil VIP à l'aéroport, les transferts privés et les services de conciergerie (applicable au choix sur la Formule 1 ou la Formule 2)."
+      "description": "Vous voyagez à deux ? Chacune de nos formules (Standard ou Signature VIP) peut être adaptée en Option Duo : bénéficiez d'un tarif avantageux sur nos honoraires de coordination et d'accompagnement bien-être lorsque vous partagez votre séjour avec un accompagnant ou si deux proches réalisent une démarche simultanée."
     }
   },
   "publications": {
@@ -106,17 +110,17 @@ export const homepageContent = {
     "articles": [
       { "title": "Apaiser l'esprit avant le départ : l'impact de la préparation mentale sur votre sérénité", "paragraphs": [
         "Préparer une intervention à l'étranger demande de l'organisation, mais aussi une véritable disponibilité intérieure. Il est tout à fait naturel de ressentir une certaine appréhension dans les semaines qui précèdent le départ : le voyage, l'inconnu et l'attente peuvent générer une tension mentale inutile.",
-        "Chez GlowLink, nous sommes convaincus qu'un esprit apaisé permet d'aborder chaque étape avec beaucoup plus de recul et de confiance. C'est pourquoi notre accompagnement commence bien avant de monter dans l'avion, depuis votre domicile au Canada. Grâce à des exercices simples de cohérence cardiaque, de respiration profonde et de méditation guidée animés par nos coachs certifiés, vous apprenez à relâcher les tensions accumulées.",
+        "Chez GlowLink, nous sommes convaincus qu'un esprit apaisé permet d'aborder chaque étape avec plus de recul et de confiance. Notre accompagnement commence avant le départ. Des exercices de respiration et de relaxation sont animés par des praticiens partenaires certifiés en méditation et sophrologie.",
         "En prenant quelques minutes chaque jour pour recentrer votre attention sur votre respiration, vous transformez l'attente en un moment de calme. Vous arrivez ainsi à Tunis reposé(e), serein(e) et pleinement concentré(e) sur votre bien-être, en laissant toute la logistique entre nos mains."
       ] },
       { "title": "Connexion Corps-Esprit : Pourquoi nous préparons votre mental avant votre séjour à Tunis", "paragraphs": [
         "Dans la majorité des démarches de soins à l'international, l'attention est portée uniquement sur l'aspect matériel : les billets d'avion, l'hébergement et la planification des rendez-vous. Pourtant, l'expérience vécue dépend tout autant de votre état d'esprit que de la qualité de l'organisation.",
         "Le corps et l'esprit fonctionnent en étroite harmonie. Lorsque le mental est encombré par les détails administratifs ou le stress du déplacement, la fatigue se fait plus vite ressentir. En intégrant une préparation bien-être dès le début de votre parcours, nous créons une bulle de tranquillité autour de vous.",
-        "Nos séances de relaxation personnalisées et nos audios apaisants vous aident à visualiser positivement votre séjour. Une fois sur place à Tunis, cette préparation se prolonge par un accueil fluide et des transferts privés sans attente, afin de préserver cette bulle de calme du début à la fin."
+        "Nos séances de relaxation personnalisées et nos audios apaisants vous aident à visualiser positivement votre séjour. Sur place, la coordination de votre accueil est assurée directement par la clinique partenaire."
       ] },
       { "title": "Les bienfaits d'une pause détente à votre arrivée pour relâcher les tensions du voyage", "paragraphs": [
         "Un vol transatlantique, le décalage horaire et les préparatifs du départ laissent souvent des traces de fatigue physique et mentale. Prendre le temps de souffler dès son arrivée est essentiel pour retrouver son équilibre avant d'entamer les prochaines étapes de son parcours.",
-        "Dans le cadre de notre accompagnement signature, nous avons conçu une parenthèse dédiée au lâcher-prise dans un espace bien-être partenaire à Tunis. Sous réserve de l'accord de votre médecin, cette pause cocooning associe une ambiance apaisante, de l'aromathérapie douce et un modelage relaxant visant uniquement à dénouer les tensions liées au voyage.",
+        "Dans le cadre de la Formule Signature, vous pouvez choisir une séance individuelle de respiration/relaxation avant le vol ou un accès privilégié au centre spa de l'hôtel recommandé à Tunis. Le tarif partenaire est négocié et la réservation se fait directement auprès du prestataire.",
         "Ce moment hors du temps vous permet de vous reconnecter à vous-même, de recharger vos batteries et de profiter pleinement du calme méditerranéen en toute sérénité."
       ] }
     ]
@@ -126,7 +130,7 @@ export const homepageContent = {
 const englishHomepageContent = {
   hero: {
     title: "Your well-being begins before your care.",
-    description: "Body and mind, finally together. Our medical concierge service reimagines care through a holistic approach centred on mental well-being. Experience every procedure as a privileged moment, with personalised support and a relaxing stay by the Mediterranean.",
+    description: "Body and mind, finally together. Our administrative and logistical coordination and well-being agency reimagines your journey through a holistic approach centred on peace of mind. Experience every step with confidence, from mental preparation in Canada to personalised support in Tunisia.",
   },
   philosophy: {
     title: "Our Holistic Philosophy & Concept (Mind-Body Connection)",
@@ -136,24 +140,24 @@ const englishHomepageContent = {
   journey: {
     title: "Why GlowLink: The Stress-Free Patient Journey in 3 Steps",
     steps: [
-      { icon: "conversation", title: "Step 1: Remote Mental Preparation (Before Your Trip)", description: "Before leaving Canada, the United States or Europe, patients receive personalised emotional support, including soothing WhatsApp audio, guided meditation and relaxation exercises, to ease anxiety about flying and surgery." },
-      { icon: "leaf", title: "Step 2: Your Serenity Day (On Arrival in Tunis)", description: "24 to 48 hours before your procedure: a day dedicated to unwinding at our partner centre, with gentle soothing neck, head and leg massages, aromatherapy and a comforting atmosphere." },
-      { icon: "gift", title: "Step 3: Comfort & Postoperative Follow-Up", description: "When you wake up: receive your Glow Box with an extra-soft blanket, soothing organic herbal teas, a silk sleep mask and a personalised letter, alongside gentle postoperative care adapted to support your recovery." },
+      { icon: "conversation", title: "Step 1: Well-Being & Breathing Preparation (Before Your Trip)", description: "From Canada or elsewhere, receive personalised relaxation support before departure, with guided breathing and soothing audio to help prepare your mind calmly." },
+      { icon: "leaf", title: "Step 2: Administrative Coordination & Introductions", description: "With your authorisation, we coordinate secure file transmission, your preoperative teleconsultation with the practitioner in Tunisia, access to negotiated preferential rates and your welcome by the partner clinic." },
+      { icon: "gift", title: "Step 3: Comfort (The Glow Box) & Post-Stay Coordination", description: "After your procedure, receive the Glow Box for your recovery and return flight. We coordinate check-up appointments, obtain your discharge documents and, with your authorisation, help transmit your file to a healthcare professional of your choice in Canada." },
     ],
   },
   specialties: {
-    title: "A Wide Range of Procedures", header: "Procedure Category",
+    title: "A Wide Range of Procedures", header: "We provide administrative coordination, introductions and well-being preparation for your journey in:",
     rows: ["Cosmetic & Plastic Surgery", "Dental Care & Surgery", "Ophthalmology"],
   },
   about: {
     label: "ABOUT GLOWLINK",
     title: "Combining logistical rigour with a well-being approach for an exceptional journey.",
     description: "GlowLink was born from a simple belief: arranging a procedure abroad should never be a source of stress, but a smooth process experienced with peace of mind.",
-    founder: "Founded by Cheima Kochbati, the agency reflects a distinctive journey of excellence: ",
+    founder: "Founded by Cheima Kochbati, GlowLink brings together two rare areas of expertise: international hospital settings and health services management in Canada.",
     career: [
-      "01 / International — Clinical insight: An in-depth understanding of international hospital settings in Tunisia, Saudi Arabia and Dubai, shaped by early experience in surgical environments abroad and providing precise knowledge of the stages of a medical stay.",
-      "02 / Canada — A global vision of health: A master's degree in health services management in Canada, enabling rigorous logistical and administrative coordination at every stage of your journey.",
-      "03 / Today — The GlowLink commitment: Combining this expertise in managing healthcare journeys with a holistic approach (mental preparation, well-being and logistical support after your stay) to provide you with a calm, well-organised experience.",
+      "01 / International: Understanding the field. Practical knowledge of international hospital settings in Tunisia, Saudi Arabia and Dubai, informed by previous experience in surgical environments abroad and helping anticipate the logistical steps of a care stay.",
+      "02 / Canada: A structured approach to management. A master's degree in health services management earned in Canada, supporting rigorous, confidential administrative coordination in line with North American requirements.",
+      "03 / Today: The GlowLink commitment. Combining expertise in journey organisation, strictly administrative and nonclinical, with a well being approach based on breathing preparation and human support.",
     ],
   },
   mission: {
@@ -173,36 +177,40 @@ const englishHomepageContent = {
   },
   offers: {
     title: "Our Support Packages",
+    subtitle: "Transparent packages tailored to your needs. Our coordination fees are quoted individually during your discovery call and are entirely separate from medical fees, which are paid directly to the clinic.",
     essential: {
-      title: "Package 1 – Serenity Essentials",
-      subtitle: "Ideal for clients who prefer to be independent on site and want mental preparation before departure with smooth logistics.",
+      title: "Standard Package – Serenity Essentials",
+      subtitle: "Ideal for people who prefer to manage independently on site and want careful administrative organisation, negotiated partner rates and calming preparation before departure.",
       includes: [
-        "Individual breathing and guided meditation sessions before departure from Canada, with relaxation audio.",
-        "Secure transmission of your medical file to your practitioner in Tunisia.",
-        "Personalised welcome at Tunis airport and private transfers between your accommodation and the clinic.",
+        "Administrative review of your request and, with your authorisation, secure transmission of your medical file to your practitioner in Tunisia, in accordance with Quebec Law 25.",
+        "Arranging your preoperative teleconsultation with the practitioner in Tunisia and access to negotiated preferential rates, with no added commission.",
+        "Coordination of your appointment schedule and on-site welcome, handled directly by the partner clinic.",
+        "Complete client guide: travel checklist, insurance recommendations and a selection of accommodation near the clinic.",
+        "Calming preparation before departure with guided breathing and relaxation audio.",
       ],
     },
     signature: {
-      title: "Package 2 – The GlowLink Signature Experience",
-      subtitle: "Our complete support, from your preparation in Canada to your comfort after you return.",
+      title: "Signature (VIP) Package – Comprehensive Support",
+      subtitle: "Personalised, attentive support for people seeking greater peace of mind before, during and after their stay.",
       includes: [
-        "Everything included in Package 1.",
-        "A half-day of relaxation before your procedure at a partner well-being centre (soothing massage and aromatherapy, subject to medical approval).",
-        "A Glow Box comfort set upon your return to your accommodation.",
-        "Daily logistical assistance on site and remote well-being follow-up after your return.",
+        "Everything included in the Standard Package.",
+        "Choose an individual breathing and relaxation session before your flight from Canada OR privileged access to the spa at the recommended hotel in Tunis, at a negotiated partner rate and booked directly, before your procedure and subject to medical advice.",
+        "A travel-ready Glow Box, provided after your procedure for recovery and your return flight: pure silk sleep mask, travel-size orange blossom pillow mist, moisturising balm, stylish travel pill organiser, personalised note and mini travel journal.",
+        "Daily logistical coordination support on site and remote well-being support after your return.",
+        "Coordination of on-site check-up appointments, arranging a follow-up teleconsultation with your practitioner in Tunisia after your return and, with your authorisation, help transmitting your clinical file to a healthcare professional of your choice in Canada. Medical follow-up is provided by the relevant healthcare professionals.",
       ],
     },
     duo: {
       title: "Duo & Companion Option",
-      description: "Travelling with a loved one or booking as two? Benefit from a preferential rate on VIP airport reception, private transfers and concierge services. Available with either Package 1 or Package 2.",
+      description: "Travelling as two? Either the Standard or Signature VIP package can be adapted for two, with a preferential rate on coordination and well-being support fees when you share your stay with a companion or two people arrange their journeys together.",
     },
   },
   publications: {
     title: "Well-being Journal & Advice",
     articles: [
-      { title: "Ease your mind before departure: how mental preparation can support your peace of mind", paragraphs: ["Preparing for a procedure abroad takes organisation, as well as time to prepare yourself mentally. It is completely natural to feel some apprehension in the weeks before departure: travel, the unfamiliar and the wait can create unnecessary mental tension.", "At GlowLink, we believe a calm mind can help you approach each step with greater perspective and confidence. That is why our support begins well before you board the plane, from your home in Canada. Through simple breathing exercises, deep breathing and guided meditation led by our certified coaches, you can learn to release built-up tension.", "By taking a few minutes each day to focus on your breathing, you can turn the waiting period into a moment of calm. You can arrive in Tunis rested, at ease and focused on your well-being, while we take care of the logistics."] },
-      { title: "The Mind-Body Connection: Why We Prepare Your Mind Before Your Stay in Tunis", paragraphs: ["For many people arranging care abroad, attention goes mainly to practical details: flights, accommodation and appointment planning. Yet your experience also depends on your state of mind and on how well everything is organised.", "The body and mind work in close harmony. When your thoughts are occupied by administrative details or travel stress, tiredness can feel more pronounced. By including well-being preparation from the beginning of your journey, we create a calmer space around you.", "Our personalised relaxation sessions and soothing audio help you picture your stay positively. Once you arrive in Tunis, this preparation continues with a smooth welcome and private transfers without waiting, helping preserve that sense of calm from beginning to end."] },
-      { title: "The benefits of a relaxing pause on arrival to ease travel tension", paragraphs: ["A transatlantic flight, time-zone changes and preparations for departure can leave you feeling physically and mentally tired. Taking time to pause when you arrive can help you feel more balanced before moving on to the next steps of your journey.", "As part of our Signature support, we have created a moment to unwind at a partner well-being space in Tunis. Subject to your doctor's approval, this relaxing break combines a soothing atmosphere, gentle aromatherapy and a relaxing massage intended only to ease tension from travel.", "This peaceful moment gives you time to reconnect with yourself, recharge and enjoy the calm of the Mediterranean with peace of mind."] }
+      { title: "Ease your mind before departure: how mental preparation can support your peace of mind", paragraphs: ["Preparing for a procedure abroad takes organisation, as well as time to prepare yourself mentally. It is completely natural to feel some apprehension before departure.", "Breathing and relaxation exercises are led by certified partner practitioners in meditation and sophrology to help you approach each step with greater perspective and confidence.", "Taking a few minutes to focus on your breathing can make the waiting period feel calmer. Personal medical questions should be discussed with your healthcare professional."] },
+      { title: "The Mind-Body Connection: Preparing for your stay in Tunis", paragraphs: ["For many people arranging care abroad, attention goes mainly to practical details and appointment planning. Your experience also depends on your state of mind and on how well everything is organised.", "Breathing and relaxation exercises can help you create a calmer space around your journey. GlowLink can introduce you to certified partner practitioners in meditation and sophrology.", "On site, coordination of your welcome is provided directly by the partner clinic. GlowLink does not sell or provide transport or accommodation."] },
+      { title: "A well-being pause before your procedure", paragraphs: ["Travel preparations can leave you feeling physically and mentally tired. Taking time to pause can help you feel more balanced.", "With the Signature package, choose an individual breathing and relaxation session before your flight or privileged access at a negotiated partner rate to the spa at the recommended hotel in Tunis. Reservations are made directly with the provider.", "This pause can give you time to reconnect with yourself and enjoy a calmer moment before the next steps of your journey."] }
     ],
   }
 } as const;

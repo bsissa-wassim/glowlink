@@ -2,6 +2,8 @@ import type { AstroGlobal } from "astro";
 
 export type Language = "fr" | "en";
 
+export const whatsappDiscoveryUrl = "https://wa.me/15145703037?text=Bonjour%20GlowLink,%20je%20souhaite%20planifier%20un%20appel%20d%C3%A9couverte%20pour%20mon%20projet.";
+
 export function getLanguage({ url, cookies }: Pick<AstroGlobal, "url" | "cookies">): Language {
   const requested = url.searchParams.get("lang");
   if (requested === "fr" || requested === "en") return requested;

@@ -1,0 +1,92 @@
+export const specialtyPages = {
+  aesthetic: {
+    fr: {
+      title: "Coordination logistique pour votre séjour en chirurgie esthétique et plastique en Tunisie",
+      intro: "Vous envisagez une intervention esthétique (rhinoplastie, chirurgie mammaire, liposuccion, abdominoplastie ou autres) ? GlowLink vous accompagne depuis le Canada pour structurer chaque étape administrative et logistique auprès de chirurgiens inscrits au Conseil de l'Ordre en Tunisie.",
+      heading: "Ce que nous coordonnons pour vous",
+      items: [
+        ["Constitution confidentielle du dossier", "Collecte sécurisée de votre questionnaire administratif et de vos photographies, avec votre consentement, pour transmission au chirurgien concerné."],
+        ["Téléconsultation préopératoire", "Organisation d'un échange vidéo direct avec le praticien afin qu'il réponde à vos questions cliniques et établisse votre devis personnalisé."],
+        ["Repères logistiques à Tunis", "Selon l'intervention validée par votre chirurgien, un séjour sur place de 6 à 10 jours est généralement recommandé. Nous vous transmettons une sélection d'hôtels calmes à proximité de la clinique. L'accueil sur place est assuré directement par la clinique partenaire."],
+        ["Accompagnement sur mesure", "Selon la formule choisie (Standard ou Signature VIP), vous pouvez bénéficier de nos options de préparation bien-être et de coordination administrative post-séjour."],
+      ],
+      disclaimerTitle: "Avis important",
+      disclaimer: "GlowLink est une agence de coordination administrative, logistique et de bien-être. GlowLink n'est pas un établissement de santé, ne pratique pas la médecine et ne fournit aucun avis, diagnostic ou soin médical. Les évaluations, recommandations, décisions et actes médicaux relèvent exclusivement de chirurgiens indépendants en Tunisie.",
+      cta: "Discuter de mon projet sur WhatsApp",
+    },
+    en: {
+      title: "Logistical coordination for your cosmetic and plastic surgery stay in Tunisia",
+      intro: "Considering a cosmetic procedure such as rhinoplasty, breast surgery, liposuction, abdominoplasty or another procedure? GlowLink supports you from Canada by organising the administrative and logistical steps with surgeons registered with Tunisia's professional order.",
+      heading: "What we coordinate for you",
+      items: [
+        ["Confidential file preparation", "Secure collection of your administrative questionnaire and photographs, with your consent, for transmission to the relevant surgeon."],
+        ["Preoperative teleconsultation", "We arrange a direct video discussion with the practitioner so they can answer your clinical questions and prepare your personalised quote."],
+        ["Practical guidance in Tunis", "Depending on the procedure approved by your surgeon, a stay of 6 to 10 days is generally recommended. We share a selection of quiet hotels near the clinic. Your on-site welcome is provided directly by the partner clinic."],
+        ["Personalised support", "Depending on your chosen package (Standard or Signature VIP), you may also receive well-being preparation and post-stay administrative coordination."],
+      ],
+      disclaimerTitle: "Important notice",
+      disclaimer: "GlowLink is an administrative coordination, logistics and well-being agency. It is not a healthcare facility, does not practise medicine and does not provide medical advice, diagnoses or care. Assessments, recommendations, decisions and medical procedures are the sole responsibility of independent surgeons in Tunisia.",
+      cta: "Discuss my project on WhatsApp",
+    },
+  },
+  dental: {
+    fr: {
+      title: "Coordination logistique pour vos soins dentaires en Tunisie",
+      intro: "Implants dentaires, facettes céramiques, couronnes ou réhabilitation complète du sourire : GlowLink facilite votre mise en relation avec des centres dentaires à Tunis équipés d'imagerie 3D et de laboratoires de prothèses intégrés.",
+      heading: "Ce que nous coordonnons pour vous",
+      items: [
+        ["Transmission des examens", "Acheminement sécurisé de votre radiographie panoramique récente ou de votre scanner 3D et de vos photos au chirurgien-dentiste partenaire, avec votre consentement."],
+        ["Plan de traitement et calendrier", "Organisation de votre consultation à distance avec le praticien afin qu'il puisse valider le plan de soins, établir son devis et préciser la durée du séjour. À titre indicatif, un séjour de 5 à 8 jours est généralement prévu pour des facettes ou la première phase implantaire, selon le protocole retenu par le praticien."],
+        ["Fluidité sur place", "Coordination de vos rendez-vous au cabinet et partage des informations pratiques concernant les navettes locales assurées directement par le partenaire. Notre équipe reste disponible par WhatsApp pour la coordination."],
+        ["Accompagnement sur mesure", "Selon la formule choisie (Standard ou Signature VIP), vous pouvez accéder à nos options de préparation apaisante et de coordination administrative du suivi à distance."],
+      ],
+      disclaimerTitle: "Avis important",
+      disclaimer: "GlowLink est une agence de coordination administrative, logistique et de bien-être. GlowLink n'est pas un établissement de santé, ne pratique pas la médecine et ne fournit aucun avis, diagnostic ou soin médical ou dentaire. Les examens, plans de traitement, devis médicaux et soins relèvent exclusivement de chirurgiens-dentistes indépendants en Tunisie.",
+      cta: "Discuter de mon projet sur WhatsApp",
+    },
+    en: {
+      title: "Logistical coordination for your dental care in Tunisia",
+      intro: "Dental implants, ceramic veneers, crowns or a full smile restoration: GlowLink can introduce you to dental centres in Tunis with 3D imaging and in-house dental laboratories.",
+      heading: "What we coordinate for you",
+      items: [
+        ["Sharing your records", "Secure transmission of your recent panoramic X-ray or 3D scan and photographs to the partner dentist, with your consent."],
+        ["Treatment plan and schedule", "We arrange a remote consultation with the practitioner so they can review the treatment plan, prepare their quote and advise on the length of stay. As a general guide, veneers or the first implant phase may involve a 5 to 8 day stay, depending on the practitioner's plan."],
+        ["On-site coordination", "We coordinate your office appointments and share practical information about local shuttles provided directly by the partner. Our team remains available on WhatsApp for coordination."],
+        ["Personalised support", "Depending on your chosen package (Standard or Signature VIP), you may access calming preparation and administrative coordination of remote follow-up."],
+      ],
+      disclaimerTitle: "Important notice",
+      disclaimer: "GlowLink is an administrative coordination, logistics and well-being agency. It is not a healthcare facility, does not practise medicine and does not provide medical or dental advice, diagnoses or care. Examinations, treatment plans, medical quotes and dental care are the sole responsibility of independent dentists in Tunisia.",
+      cta: "Discuss my project on WhatsApp",
+    },
+  },
+  ophthalmology: {
+    fr: {
+      title: "Coordination logistique pour vos soins en ophtalmologie en Tunisie",
+      intro: "Chirurgie réfractive au laser (LASIK, PKR, SMILE) ou chirurgie de la cataracte : GlowLink organise les aspects administratifs et pratiques de votre séjour auprès de centres ophtalmologiques spécialisés à Tunis.",
+      heading: "Ce que nous coordonnons pour vous",
+      items: [
+        ["Pré-étude administrative", "Transmission confidentielle de votre dernière ordonnance visuelle et de vos bilans cornéens à l'ophtalmologue partenaire, avec votre consentement."],
+        ["Planification", "Organisation de votre bilan préopératoire sur place et de votre intervention par le centre. Un séjour de 4 à 6 jours peut suffire, selon le protocole retenu par le médecin."],
+        ["Repères pratiques et sérénité", "Remise de notre guide de préparation au voyage (Kit Client), recommandations d'hébergements à proximité du centre et coordination de votre accueil à Tunis par le partenaire concerné."],
+        ["Accompagnement sur mesure", "Selon la formule choisie (Standard ou Signature VIP), vous pouvez bénéficier de nos options bien-être et de coordination administrative après le séjour."],
+      ],
+      disclaimerTitle: "Avis important",
+      disclaimer: "GlowLink est une agence de coordination administrative, logistique et de bien-être. GlowLink n'est pas un établissement de santé, ne pratique pas la médecine et ne fournit aucun avis, diagnostic ou soin médical. Les examens, recommandations, décisions et actes ophtalmologiques relèvent exclusivement de professionnels de santé indépendants en Tunisie.",
+      cta: "Discuter de mon projet sur WhatsApp",
+    },
+    en: {
+      title: "Logistical coordination for your eye care in Tunisia",
+      intro: "Laser refractive surgery (LASIK, PRK, SMILE) or cataract surgery: GlowLink coordinates the administrative and practical aspects of your stay with specialised ophthalmology centres in Tunis.",
+      heading: "What we coordinate for you",
+      items: [
+        ["Administrative pre-review", "Confidential transmission of your latest glasses prescription and corneal test results to the partner ophthalmologist, with your consent."],
+        ["Planning", "We coordinate your on-site preoperative assessment and procedure with the centre. A 4 to 6 day stay may be sufficient, depending on the protocol selected by the physician."],
+        ["Practical guidance and peace of mind", "Receive our travel preparation guide (Client Kit), recommendations for accommodation near the centre and coordination of your welcome in Tunis by the relevant partner."],
+        ["Personalised support", "Depending on your chosen package (Standard or Signature VIP), you may receive well-being options and post-stay administrative coordination."],
+      ],
+      disclaimerTitle: "Important notice",
+      disclaimer: "GlowLink is an administrative coordination, logistics and well-being agency. It is not a healthcare facility, does not practise medicine and does not provide medical advice, diagnoses or care. Examinations, recommendations, decisions and ophthalmic procedures are the sole responsibility of independent healthcare professionals in Tunisia.",
+      cta: "Discuss my project on WhatsApp",
+    },
+  },
+} as const;
