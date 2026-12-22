@@ -25,12 +25,12 @@ h6,
 
 @layer base {
   :root {
-    --header-height: 9rem;
+    --header-height: 4.25rem;
   }
 
   @media (min-width: 48rem) {
     :root {
-      --header-height: 6rem;
+      --header-height: 4.5rem;
     }
   }
 
