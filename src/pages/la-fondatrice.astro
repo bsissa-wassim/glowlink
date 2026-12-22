@@ -3,7 +3,7 @@ import { Picture } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CareIcon from "../components/CareIcon.astro";
 import ScrollReveal from "../components/ScrollReveal.astro";
-import portrait from "../assets/fondatrice.jpeg";
+import portrait from "../assets/fondatrice.webp";
 import clinical from "../assets/specialties/founder-care.webp";
 import wellness from "../assets/wellness/founder-serenity.webp";
 import { getLanguage, whatsappDiscoveryUrl } from "../lib/i18n";
@@ -95,13 +95,13 @@ const entrances = ["slide-left", "fade-up-scale", "slide-right"] as const;
   </Fragment>
   <section aria-labelledby="founder-heading" class="founder-hero relative isolate overflow-hidden bg-white py-14 sm:py-20">
     <div class="founder-container grid items-center gap-9 md:grid-cols-[1.2fr_0.8fr] md:gap-12 lg:gap-20">
-      <div class="text-center md:text-left">
+      <div class="order-2 text-center md:order-1 md:text-left">
         <p class="inline-block rounded-full border border-champagne/60 bg-champagne/10 px-5 py-3 text-sm font-semibold leading-relaxed text-midnight">{copy.badge}</p>
         <h1 id="founder-heading" class="mt-6 text-4xl leading-[1.15] tracking-tight text-midnight sm:text-5xl">{copy.title}</h1>
         <p class="mt-6 max-w-2xl text-lg leading-relaxed text-midnight/80">{copy.paragraphs[0]}</p>
         <div aria-hidden="true" class="mx-auto mt-8 h-px w-24 bg-champagne md:mx-0"></div>
       </div>
-      <Picture src={portrait} alt={copy.portraitAlt} formats={["avif"]} fallbackFormat="webp" widths={[400, 640, 960]} sizes="(min-width: 1024px) 35vw, (min-width: 768px) 40vw, 100vw" loading="eager" fetchpriority="high" pictureAttributes={{class: "block mx-auto w-full max-w-md"}} class="block aspect-[4/5] w-full rounded-2xl object-cover object-top" />
+      <Picture src={portrait} alt={copy.portraitAlt} formats={["avif"]} fallbackFormat="webp" widths={[400, 640, 960]} sizes="(min-width: 1024px) 35vw, (min-width: 768px) 40vw, 100vw" loading="eager" fetchpriority="high" pictureAttributes={{class: "order-1 block mx-auto w-full max-w-md md:order-2"}} class="block aspect-[4/5] w-full rounded-2xl object-cover object-top" />
     </div>
   </section>
 

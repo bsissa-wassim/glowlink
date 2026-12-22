@@ -6,8 +6,8 @@ import SectionHeading from "../components/SectionHeading.astro";
 import ScrollReveal from "../components/ScrollReveal.astro";
 import { conceptContent } from "../data/conceptContent";
 import { getLanguage, createTranslator, whatsappDiscoveryUrl } from "../lib/i18n";
-import clinical from "../assets/wellness/pexels-anhelina-vasylyk-734724285-34159000.jpg";
-import wellness from "../assets/wellness/pexels-shvets-production-7176288.jpg";
+import clinical from "../assets/wellness/pexels-anhelina-vasylyk-734724285-34159000.webp";
+import wellness from "../assets/wellness/pexels-shvets-production-7176288.webp";
 
 export const prerender = false;
 const lang = getLanguage(Astro);
@@ -27,12 +27,12 @@ const entrances = ["slide-left", "fade-up-scale", "slide-right"] as const;
 
   <section aria-labelledby="concept-heading" class="relative isolate overflow-hidden bg-sky py-14 text-midnight sm:py-20">
     <div class="concept-container grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-      <div>
+      <div class="order-2 lg:order-1">
         <p class="inline-block rounded-full border border-midnight/20 bg-white/40 px-4 py-2 text-sm font-medium leading-relaxed text-midnight">{copy.hero.badge}</p>
         <h1 id="concept-heading" class="mt-6 text-4xl leading-[1.12] tracking-tight sm:text-5xl xl:text-6xl">{copy.hero.title}</h1>
         <p class="mt-7 max-w-2xl text-lg leading-relaxed text-midnight/85 sm:text-xl">{copy.hero.text}</p>
       </div>
-      <div class="grid grid-cols-2 gap-3 sm:gap-5">
+      <div class="order-1 grid grid-cols-2 gap-3 sm:gap-5 lg:order-2">
         <Picture src={clinical} alt={t("Une praticienne échange avec une cliente lors d'une consultation", "A practitioner speaking with a client during a consultation")} formats={["avif"]} fallbackFormat="webp" widths={[320, 480, 640]} sizes="(min-width: 1024px) 20vw, 45vw" loading="eager" fetchpriority="high" pictureAttributes={{ class: "block overflow-hidden rounded-2xl" }} class="aspect-[3/5] h-full w-full object-cover object-[35%_center]" />
         <Picture src={wellness} alt={t("Une praticienne échange avec une cliente lors d'une consultation", "A practitioner speaking with a client during a consultation")} formats={["avif"]} fallbackFormat="webp" widths={[320, 480, 640]} sizes="(min-width: 1024px) 20vw, 45vw" loading="eager" pictureAttributes={{ class: "mt-8 block overflow-hidden rounded-2xl" }} class="aspect-[3/5] h-full w-full object-cover" />
       </div>

@@ -9,7 +9,7 @@ const { title, eyebrow, description } = Astro.props;
 ---
 
 <section aria-labelledby="hero-title" class="video-hero relative isolate grid w-full overflow-hidden bg-emerald md:grid-cols-2">
-  <div class="relative z-10 flex min-w-0 items-center px-5 py-10 text-white md:px-8 md:py-8 lg:px-12 xl:px-16">
+  <div class="order-2 relative z-10 flex min-w-0 items-center px-5 py-10 text-white md:order-1 md:px-8 md:py-8 lg:px-12 xl:px-16">
     <div class="flex w-full max-w-xl flex-col items-start gap-5">
       {eyebrow && (
         <p class="max-w-sm text-xs leading-relaxed font-semibold tracking-[0.08em] text-mint uppercase sm:text-sm">
@@ -31,7 +31,7 @@ const { title, eyebrow, description } = Astro.props;
       )}
     </div>
   </div>
-  <div class="video-hero-media relative min-w-0 overflow-hidden">
+  <div class="video-hero-media order-1 relative min-w-0 overflow-hidden md:order-2">
     <video
       data-hero-video
       data-desktop-src="/media/hero-desktop.mp4"
